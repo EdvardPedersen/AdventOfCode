@@ -48,9 +48,17 @@ int main() {
     }
     printf("%d\n", s_dist);
 
+    last = RED;
+    s_dist = 0;
+    color cs[] = {RED, VIOLET, BLUE, GREEN, YELLOW, ORANGE};
     for(int i = 0; i < 6; i++) {
         for(int x = 0; x < sizeof(data); x++) {
-            if(c2color(data[x]) == i) printf("%c", data[x]);
+            if(c2color(data[x]) == cs[i]) {
+                printf("%c", data[x]);
+                s_dist += distance(last, cs[i]);
+                last = cs[i];
+            }
         }
     }
+    printf("Rearranged: %d\n", s_dist);
 }
